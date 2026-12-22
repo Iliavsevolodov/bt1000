@@ -70,6 +70,46 @@ header{height:64px;position:sticky;top:0;z-index:20;background:#fffffff5;backdro
 .turnover-diagram{padding:19px 9px 23px}.source-grid{grid-template-columns:1fr 13px 1fr 13px 1fr;gap:4px}.source{gap:6px}.source b{font-size:11px;line-height:1.35}.source span{font-size:9px}.plus{font-size:20px}.diagram-total{padding:12px 18px}.diagram-total b{font-size:23px}.strategy-header .hand{font-size:27px}
 }
 .amount-input{width:100%;border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:#fff;color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}.amount-input:focus{border-color:var(--gold)}
+
+/* Minimal qualification emblem; mobile width containment */
+.hero-inner{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+.hero-copy,.guide-title,.hero-art,.volume-stat,.strategy-layout>*,.calculator>*,.goal-grid>*,.programs>*,.income-grid>*{min-width:0}
+.hero-minimal{aspect-ratio:auto;max-width:320px;min-height:320px;place-items:center}
+.hero-minimal:before{display:none}
+.rank-emblem{position:relative;display:grid;place-items:center;width:min(100%,264px);aspect-ratio:1;animation:appear .9s .15s both}
+.emblem-ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.emblem-trace{stroke-dasharray:100;stroke-dashoffset:0;animation:traceEmblem 1.65s .2s cubic-bezier(.22,.7,.25,1) both}
+.emblem-content{display:grid;justify-items:center;gap:11px;color:var(--green);animation:appear .8s .35s both}
+.emblem-content .icon{width:37px;height:37px;color:var(--gold-ink);stroke-width:1.3}
+.emblem-content b{font-size:clamp(35px,5vw,47px);font-weight:600;letter-spacing:-.07em;line-height:1}
+.emblem-rule{width:23px;height:1px;background:var(--gold);margin-top:3px}
+@keyframes traceEmblem{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+html,body{max-width:100%;overflow-x:clip}
+.wrap{min-width:0}
+.navlinks{min-width:0}
+.strategy-nav{max-width:100%;margin-right:0}
+.guide-opening,.guide-company,.guide-script,.section-head h2{overflow-wrap:break-word}
+.volume-visual{grid-template-columns:minmax(0,1fr) 66px minmax(0,1fr)}
+.compare-row strong{white-space:normal;overflow-wrap:anywhere}
+.calc-row>div,.total>div{min-width:0}
+.calc-row small{overflow-wrap:anywhere}
+@media(max-width:800px){.hero-inner{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:560px){
+.hero-inner{grid-template-columns:minmax(0,1fr);gap:20px}
+.hero .guide-title{max-width:100%}
+.guide-rank{font-size:clamp(44px,13vw,68px);letter-spacing:-.065em}
+.hero .guide-title .guide-script{font-size:clamp(35px,9vw,54px)}
+.hero-minimal{min-height:0;width:100%;max-width:100%;margin:0 auto;padding:10px 0 20px}
+.rank-emblem{width:min(52vw,186px)}
+.emblem-content{gap:8px}.emblem-content .icon{width:28px;height:28px}.emblem-content b{font-size:34px}
+.volume-visual{grid-template-columns:minmax(0,1fr) 23px minmax(0,1fr)}
+.volume-stat strong{font-size:clamp(25px,7.5vw,40px)}
+.strategy-nav{margin-right:0;padding-right:0}
+.calc-row strong{max-width:48%;text-align:right;white-space:normal;overflow-wrap:anywhere}
+.total b{font-size:clamp(25px,8vw,35px);white-space:normal;text-align:right}
+.result .total b{font-size:clamp(25px,8vw,35px)}
+.compare-row{grid-template-columns:minmax(0,96px) minmax(0,1fr) minmax(0,78px)}
+}
 </style>
 </head>
 <body>
@@ -85,7 +125,7 @@ header{height:64px;position:sticky;top:0;z-index:20;background:#fffffff5;backdro
 <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol><symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="m8.2 13.1-2 8.9 5.8-3 5.8 3-2-8.9M9.8 8l1.5 1.5 3-3"/></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 8V5a2 2 0 0 1 2-2h12m4 8h-5a3 3 0 0 0 0 6h5"/><path d="M16 14h.01"/></symbol><symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M3 13a20 20 0 0 0 18 0m-9 0v2"/></symbol><symbol id="i-growth" viewBox="0 0 24 24"><path d="M3 3v18h18M7 15l5-5 4 4 5-7m-5 0h5v5"/></symbol></svg>
 <header><div class="wrap nav"><a class="logo" href="#top">BT<i>1000</i></a><nav class="navlinks" aria-label="Разделы"><a href="#income">Доход</a><a href="#strategies">Стратегии</a><a href="#calculator">Калькулятор</a><a href="#bonus">Бонусы</a></nav></div><div id="reading"></div></header>
 <main id="top">
-<section class="hero"><div class="wrap"><div class="hero-inner"><div class="hero-copy"><h1 class="guide-title" style="--i:0"><span class="guide-opening">На этом сайте ты поймёшь, как закрыть</span><span class="hand guide-script">первую квалификацию</span><span class="guide-rank">Business<br>Team 1000</span><span class="guide-company">(далее — BT1000) в Siberian Wellness.</span></h1><a class="intro-next" href="#goal" style="--i:1"><span class="next-circle"><svg class="icon"><use href="#i-down"/></svg></span>Начнём с основных понятий</a></div><div class="hero-art" aria-hidden="true"><div class="ring outer"></div><div class="ring"></div><div class="ring inner"></div><div class="medal"><svg class="icon"><use href="#i-award"/></svg><b>BT1000</b><small>BUSINESS TEAM</small></div><div class="orbiticon a"><svg class="icon"><use href="#i-bag"/></svg></div><div class="orbiticon b"><svg class="icon"><use href="#i-users"/></svg></div><div class="orbiticon c"><svg class="icon"><use href="#i-coins"/></svg></div><div class="orbiticon d"><svg class="icon"><use href="#i-growth"/></svg></div></div></div></div></section>
+<section class="hero"><div class="wrap"><div class="hero-inner"><div class="hero-copy"><h1 class="guide-title" style="--i:0"><span class="guide-opening">На этом сайте ты поймёшь, как закрыть</span><span class="hand guide-script">первую квалификацию</span><span class="guide-rank">Business<br>Team 1000</span><span class="guide-company">(далее — BT1000) в Siberian Wellness.</span></h1><a class="intro-next" href="#goal" style="--i:1"><span class="next-circle"><svg class="icon"><use href="#i-down"/></svg></span>Начнём с основных понятий</a></div><div class="hero-art hero-minimal" aria-hidden="true"><div class="rank-emblem"><svg class="emblem-ring" viewBox="0 0 220 220"><circle cx="110" cy="110" r="106" fill="none" stroke="#e9e3d9" stroke-width="1"/><circle class="emblem-trace" cx="110" cy="110" r="106" fill="none" stroke="#bd9d6b" stroke-width="1.25" pathLength="100" stroke-linecap="round" transform="rotate(-90 110 110)"/></svg><div class="emblem-content"><svg class="icon"><use href="#i-award"/></svg><b>BT1000</b><span class="emblem-rule"></span></div></div></div></div></div></section>
 <section class="section concepts" id="goal"><div class="wrap"><div class="section-head reveal"><div class="kicker">01 / Основные понятия</div><h2>Сначала разберёмся <span class="hand">с понятиями</span></h2><p><strong>BT1000</strong> — это 1000 баллов товарооборота за месяц.</p></div>
 <div class="volume-visual reveal"><div class="volume-stat"><div class="concept-icon"><svg class="icon"><use href="#i-coins"/></svg></div><span class="volume-label">Общий товарооборот</span><strong>1 000<span> Б</span></strong></div><div class="volume-equals">≈</div><div class="volume-stat"><div class="concept-icon"><svg class="icon"><use href="#i-wallet"/></svg></div><span class="volume-label">Сумма покупок</span><strong>48 000<span> ₽</span></strong></div></div>
 <p class="concept-explain reveal">Примерно <strong>48 000 ₽</strong> — это общая сумма покупок всех людей: твоих личных покупок и покупок зарегистрированных в твоей структуре клиентов и партнёров.</p>
