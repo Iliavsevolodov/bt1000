@@ -146,6 +146,143 @@ html,body{max-width:100%;overflow-x:clip}
 
 /* Compact question-mark icons, with a larger invisible touch area. */
 .help-button,.term-caption .help-button{position:relative;width:18px;height:18px;padding:1px;background:transparent;color:var(--gold-ink);flex:none}.help-button svg,.term-caption .help-button svg{width:14px;height:14px;stroke-width:1.55}.help-button::after{content:'';position:absolute;inset:-7px;border-radius:50%}.help-button:hover{background:#f8f6f1}.term-label,.calc-row .term-label{gap:4px}
+
+/* Editorial chapter system — white canvas with distinct visual rhythms */
+:root{--chapter-sand:#f8f7f3;--chapter-line:#e4ded2;--chapter-green:#173a2b}
+.section{padding:clamp(64px,8vw,112px) 0;border-top:0;position:relative}
+.section:not(#strategies):before{content:'';position:absolute;top:0;left:50%;width:min(1080px,calc(100% - 48px));height:1px;transform:translateX(-50%);background:var(--line)}
+.section-head,.strategy-intro{max-width:850px;position:relative}
+.section-head>.kicker,.strategy-intro>.kicker{display:flex;align-items:center;gap:12px;width:fit-content}
+.section-head>.kicker:after,.strategy-intro>.kicker:after{content:'';width:38px;height:1px;background:var(--gold)}
+.section-head h2,.strategy-intro h2{line-height:1.13}
+.section-head p{max-width:650px}
+#goal{background:#fff}
+#goal .volume-visual{border:0;background:var(--chapter-sand);border-radius:18px;padding:36px 24px;margin-top:8px}
+#goal .volume-stat .concept-icon{background:#fff;border-color:#e9e1d3}
+#goal .volume-equals{font-family:var(--font);color:var(--gold)}
+#goal .turnover-diagram{border:0;border-top:1px solid var(--chapter-line);border-bottom:1px solid var(--chapter-line);border-radius:0;padding:28px 12px 30px}
+#goal .goal-card{border:0;border-top:2px solid var(--gold);border-radius:0;padding:23px 4px 8px}
+#goal .goal-card+.goal-card{border-top-color:#a6b5aa}
+#income{background:var(--chapter-sand)}
+#income:before{display:none}
+#income .income-grid{gap:16px}
+#income .income-card{background:white;border:1px solid #ebe7de;border-radius:16px;padding:26px 23px 22px;position:relative;overflow:hidden}
+#income .income-card:before{content:'';position:absolute;top:0;left:24px;width:36px;height:2px;background:var(--gold)}
+#income .income-card:nth-child(2):before{background:#8da394}
+#income .income-card:nth-child(3):before{background:var(--green)}
+#income .income-card>.icon{background:#fff;border:0;padding:6px 6px 6px 0;width:38px;height:38px;border-radius:0}
+#income .percent{font-size:clamp(40px,5vw,56px);font-weight:500;line-height:1.05}
+#income .formula{background:#f8f7f3;border-left:2px solid #d6c6ab;border-radius:0 6px 6px 0}
+#strategies{background:#fff;padding-bottom:72px}
+#strategies .strategy-intro{margin-bottom:20px}
+#strategies .strategy-nav{margin-top:0;padding:8px 0 24px;gap:9px}
+#strategies .strategy-nav a{background:#fff;border-radius:30px;font-weight:600;white-space:nowrap;padding:9px 14px}
+#strategyList{display:grid;gap:25px}
+#strategyList .strategy{border:1px solid var(--chapter-line);border-radius:20px;padding:30px;position:relative;background:#fff;scroll-margin-top:85px}
+#strategyList .strategy:nth-child(even){background:var(--chapter-sand);border-color:#eae5da}
+#strategyList .strategy:last-child{padding:30px}
+.strategy-header{margin-bottom:28px;position:relative}
+.strategy-header .kicker{display:flex;align-items:center;gap:8px}
+.strategy-header .kicker:before{content:'';width:17px;height:1px;background:var(--gold)}
+.strategy-header .ordinal{font-size:clamp(42px,5.5vw,68px);font-weight:500;color:#d4c2a3;line-height:1}
+.strategy-header h3{max-width:650px}
+#strategyList .model{background:#faf9f6;border:0;padding:24px;min-height:300px}
+#strategyList .strategy:nth-child(even) .model{background:#fff;border:1px solid #eae5da}
+#strategyList .model .group{background:#fff;border:1px solid #eae5da}
+#strategyList .strategy:nth-child(even) .model .group{background:#f8f7f3}
+#strategyList .model .tag{border:0;border-radius:0;letter-spacing:.13em;background:none;padding:2px 0}
+#strategyList .model .eq{border-top:1px solid #e8dfd0;width:100%;padding-top:16px;margin-top:4px}
+#strategyList .calc{padding:4px 0 0}
+#strategyList .calc-title{padding-bottom:10px;border-bottom:1px solid var(--chapter-line);color:var(--gold-ink);margin-bottom:0}
+#strategyList .calc-row.subtotal{background:#f1f3ef;border-radius:8px;padding:12px 13px}
+#strategyList .total{background:var(--chapter-green);border:0;border-radius:10px;padding:17px 18px;margin-top:16px;align-items:center}
+#strategyList .total b,#strategyList .total .term-label{color:#fff}
+#strategyList .total small{color:#d5dfd6}
+#strategyList .total .help-button{color:#dfcfaa}
+#strategyList .total .help-button:hover{background:#ffffff18}
+#strategyList .use{border-radius:30px;background:transparent;padding:10px 16px}
+#strategyList .note{padding:12px 2px 0;font-size:12px}
+#compare{background:#fff}
+.comparison-panel{border:1px solid var(--chapter-line);border-radius:18px;background:var(--chapter-sand);padding:30px}
+.comparison-panel .compare{gap:0}
+.comparison-panel .compare-row{padding:15px 0;border-bottom:1px solid #e9e4da}
+.comparison-panel .compare-row:last-child{border-bottom:0}
+.comparison-panel .compare-row>span{font-weight:600}
+.comparison-panel .bar{background:#e8e4da;height:14px;border-radius:3px}
+.comparison-panel .legend{border-top:1px solid #e1dbcf;padding-top:16px;margin-top:18px}
+#calculator{background:#fff}
+#calculator .calculator{gap:0;border:1px solid var(--chapter-line);border-radius:18px;overflow:hidden;align-items:stretch}
+#calculator .controls{border:0;border-radius:0;padding:30px}
+#calculator .result{border:0;border-left:1px solid var(--chapter-line);border-radius:0;background:#f8f7f3;padding:30px}
+#calculator .result .volume{font-size:clamp(44px,6vw,67px)}
+#calculator .result .total{margin-top:8px}
+#calculator .meter{height:8px;background:#e6e1d8}
+#bonus{background:#f8f7f3}
+#bonus:before{display:none}
+#bonus .programs{gap:14px}
+#bonus .program{background:#fff;border:1px solid #eae5db;border-radius:14px;position:relative;padding:26px}
+#bonus .program>.icon{background:transparent;border:0;width:35px;height:35px;padding:2px;color:var(--gold-ink)}
+#bonus .program .big{font-size:clamp(36px,5vw,52px);font-weight:500;margin:6px 0}
+#bonus .program h3{color:var(--ink)}
+#bonus .program .formula{border-left:2px solid var(--gold);border-radius:0 6px 6px 0}
+#plan .action-list{gap:0}
+#plan .action{border-top:1px solid var(--chapter-line);padding:22px 18px 22px 0}
+#plan .action+.action{padding-left:22px;border-left:1px solid var(--chapter-line)}
+#plan .action b{font-size:46px;color:#b89a6d}
+.end{padding:72px 0;background:#fff;border-top:1px solid var(--line)}
+.end .wrap{padding:45px 24px;background:var(--chapter-sand);border-radius:18px}
+.end h2{max-width:700px}
+@media(min-width:801px){
+#strategyList .strategy:nth-child(even) .strategy-layout>div:first-child{grid-column:2;grid-row:1}
+#strategyList .strategy:nth-child(even) .strategy-layout>.calc{grid-column:1;grid-row:1}
+#strategyList .strategy-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px}
+#strategyList .strategy:nth-child(even) .strategy-header{padding-bottom:16px;border-bottom:1px solid var(--chapter-line)}
+}
+@media(max-width:800px){
+#plan .action+.action{padding-left:0;border-left:0}
+#plan .action-list{grid-template-columns:1fr}
+#plan .action{grid-template-columns:55px minmax(0,1fr);gap:6px 10px}
+#plan .action b{grid-row:1/3;align-self:start;font-size:38px}
+#plan .action h3{grid-column:2}
+#plan .action p{grid-column:2}
+}
+@media(max-width:560px){
+.section{padding:58px 0}
+.section:not(#strategies):before{width:calc(100% - 40px)}
+.section-head,.strategy-intro{gap:12px;margin-bottom:24px}
+#goal .volume-visual{border-radius:13px;padding:22px 9px}
+#goal .turnover-diagram{padding:22px 2px 25px}
+#goal .goal-card{padding:20px 2px 2px}
+#income .income-card{padding:20px;gap:12px;border-radius:13px}
+#income .income-card:before{left:20px}
+#strategies{padding-bottom:55px}
+#strategies .strategy-nav{padding:4px 0 17px}
+#strategies .strategy-nav a{padding:7px 12px}
+#strategyList{gap:19px}
+#strategyList .strategy,#strategyList .strategy:last-child{padding:18px 15px 20px;border-radius:15px}
+#strategyList .strategy-header{margin-bottom:20px}
+#strategyList .strategy-header h3{font-size:clamp(25px,7vw,32px);line-height:1.12}
+#strategyList .strategy-header .ordinal{font-size:42px}
+#strategyList .strategy-header .hand{font-size:26px}
+#strategyList .model{min-height:0;padding:17px 9px;border-radius:10px}
+#strategyList .model .group{padding:10px 3px}
+#strategyList .model .people{gap:3px}
+#strategyList .model .avatar{width:28px;height:28px}
+#strategyList .model .root .avatar{width:55px;height:55px}
+#strategyList .model .eq{padding-top:13px;font-size:clamp(14px,4.2vw,19px)}
+#strategyList .calc-title{padding-bottom:8px}
+#strategyList .total{padding:14px 12px;border-radius:8px}
+#strategyList .total b{font-size:clamp(27px,7.7vw,36px)}
+.comparison-panel{padding:15px 13px;border-radius:13px}
+.comparison-panel .compare-row{padding:12px 0;grid-template-columns:minmax(0,94px) minmax(0,1fr) minmax(0,66px);gap:7px}
+.comparison-panel .bar{height:11px}
+#calculator .calculator{grid-template-columns:1fr;border-radius:14px}
+#calculator .controls,#calculator .result{padding:20px}
+#calculator .result{border-left:0;border-top:1px solid var(--chapter-line)}
+#bonus .program{padding:20px;border-radius:12px}
+.end{padding:42px 0}
+.end .wrap{padding:28px 15px;border-radius:14px}
+}
 </style>
 </head>
 <body>
@@ -172,7 +309,7 @@ html,body{max-width:100%;overflow-x:clip}
 <article class="income-card reveal"><svg class="icon"><use href="#i-users"/></svg><div class="percent">до 25%</div><h3 class="term-heading">Розничная премия <span data-help-slot="Розничная премия"></span></h3><p>Ты зарегистрировал клиента, он покупает продукцию — ты получаешь премию за его покупки. Из 25% часть получает клиент как кэшбэк, остальное начисляется тебе.</p><table class="rate-table"><thead><tr><th>Объём клиента</th><th>Клиенту</th><th>Тебе</th></tr></thead><tbody><tr><td>менее 30 Б</td><td>0%</td><td>25%</td></tr><tr><td>30–49 Б</td><td>5%</td><td>20%</td></tr><tr><td>50–99 Б</td><td>10%</td><td>15%</td></tr><tr><td>100+ Б</td><td>15%</td><td>10%</td></tr></tbody></table><div class="formula">50 Б: 2 400 ₽ × 15% (без НДС) ≈ 295 ₽<br>100 Б: 4 800 ₽ × 10% (без НДС) ≈ 393 ₽</div></article>
 <article class="income-card reveal"><svg class="icon"><use href="#i-bag"/></svg><div class="percent">25%</div><h3 class="term-heading">Личный кэшбэк <span data-help-slot="Личный кэшбэк"></span></h3><p>Когда ты сам покупаешь продукцию, компания начисляет тебе 25% от суммы покупок без НДС при выполнении условий Бизнес-Партнёра.</p><div class="formula">9 600 ₽ × 25% (без НДС) ≈ 1 967 ₽</div></article></div></div></section>
 <section class="section" id="strategies"><div class="wrap"><div class="strategy-intro reveal"><div class="kicker">03 / Готовые модели</div><h2>5 стратегий <span class="hand">на выбор</span></h2><p class="muted">В каждой стратегии показано, сколько баллов нужно сделать тебе, клиентам и партнёрам. Нажми на знак вопроса рядом с названием премии, чтобы понять, за что она начисляется.</p></div><nav id="strategyNav" class="strategy-nav" aria-label="Выбрать стратегию"></nav><div id="strategyList"></div></div></section>
-<section class="section" id="compare"><div class="wrap"><div class="section-head reveal"><div class="kicker">04 / Сравнение</div><h2>Одна тысяча.<br>Разные результаты.</h2><p>Сравни денежные премии и личный кэшбэк. В партнёрской модели дополнительно показан Business Bonus за один месяц, если все четыре новичка выполнили условия.</p></div><div class="compare reveal" id="compareList"></div><div class="legend"><span><i style="background:var(--green)"></i>Денежные премии</span><span><i style="background:var(--gold)"></i>Кэшбэк</span><span><i style="background:#a6b5aa"></i>Business Bonus</span></div><p class="small">Клубные сертификаты и выгода от наборов не включены в суммы.</p></div></section>
+<section class="section" id="compare"><div class="wrap"><div class="section-head reveal"><div class="kicker">04 / Сравнение</div><h2>Одна тысяча.<br>Разные результаты.</h2><p>Сравни денежные премии и личный кэшбэк. В партнёрской модели дополнительно показан Business Bonus за один месяц, если все четыре новичка выполнили условия.</p></div><div class="comparison-panel"><div class="compare reveal" id="compareList"></div><div class="legend"><span><i style="background:var(--green)"></i>Денежные премии</span><span><i style="background:var(--gold)"></i>Кэшбэк</span><span><i style="background:#a6b5aa"></i>Business Bonus</span></div><p class="small">Клубные сертификаты и выгода от наборов не включены в суммы.</p></div></div></section>
 <section class="section" id="calculator"><div class="wrap"><div class="section-head reveal"><div class="kicker">05 / Калькулятор</div><h2>Рассчитай свой оборот</h2><p>Укажи баллы и количество людей в первой линии. Для розничной премии и кэшбэка введи суммы покупок без НДС.</p></div><div class="calculator reveal"><div class="controls">
 <div class="control"><label for="own">Личные покупки <output id="ownOut"></output></label><input id="own" type="range" min="0" max="2000" step="50" value="200"></div>
 <div class="control"><label for="c50">Клиенты по 50 Б <output id="c50Out"></output></label><input id="c50" type="range" min="0" max="30" value="16"></div>
